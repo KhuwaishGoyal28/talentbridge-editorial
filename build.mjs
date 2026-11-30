@@ -1,6 +1,6 @@
-// Hunt Global — Sample 17 "Editorial". Monochrome luxury-magazine direction: bone + ink, Bodoni Moda, the sunrise film
-// seen through giant HUNT GLOBAL type that you scroll into, a sideways company gallery, expanding principle panels,
-// a practice index with a sticky picture, and cities that swap in their own films. Copy = huntglobal.co verbatim
+// Talentbridge — Sample 17 "Editorial". Monochrome luxury-magazine direction: bone + ink, Bodoni Moda, the sunrise film
+// seen through giant TALENTBRIDGE type that you scroll into, a sideways company gallery, expanding principle panels,
+// a practice index with a sticky picture, and cities that swap in their own films. Copy = talentbridge.co verbatim
 // (data shared with Sample 16). No numbering, no procedural 3D. Run: node build.mjs
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
@@ -11,9 +11,9 @@ const VID = n => `/assets/vid/${n}.mp4`;
 const amp = s => String(s).replace(/&(?!amp;|#|[a-z]+;)/g, '&amp;');
 const attr = s => amp(s).replace(/"/g, '&quot;');
 const AR = '<i class="ar" aria-hidden="true">↗</i>';
-const MAIL = 'hello@huntglobal.co';
+const MAIL = 'hello@talentbridge.co';
 
-/* ======================= DATA (huntglobal.co, verbatim) ======================= */
+/* ======================= DATA (talentbridge.co, verbatim) ======================= */
 const COMPANIES = [
   { slug: 'biltflow', name: 'Biltflow', cat: 'Construction Intelligence', loc: 'Global Operations', site: 'https://biltflow.com/', img: '/assets/co/biltflow/plate-development.webp',
     head: 'The AI operating system for construction.',
@@ -33,12 +33,12 @@ const COMPANIES = [
     body: ['HuntJobs is a sophisticated talent marketplace leveraging AI to match top-tier professionals with employers globally. Delivering candidates in a heartbeat, the platform significantly reduces time-to-hire while improving retention outcomes.', 'Available on the App Store and Google Play, HuntJobs is utilized by major global companies and is a cornerstone of our human capital infrastructure.'],
     chips: ['AI matching', 'App Store', 'Google Play', 'Global employers'],
     stack: ['huntjobs/hero-mobile.webp', '../img/global-cities.jpg'] },
-  { slug: 'northstar', name: 'Northstar', full: 'Northstar Humanoids and Robotics', cat: 'Humanoids · Robotics', loc: 'Singapore · Bangalore · San Francisco', locDetail: 'San Francisco', site: null, img: '/assets/co/northstar/bg-human.jpg',
+  { slug: 'skyforge', name: 'Skyforge', full: 'Skyforge Humanoids and Robotics', cat: 'Humanoids · Robotics', loc: 'Singapore · Bangalore · San Francisco', locDetail: 'San Francisco', site: null, img: '/assets/co/skyforge/bg-human.jpg',
     head: 'Humanoids for industry.',
-    desc: 'Humanoids for industry. Northstar builds humanoid robotics and operational intelligence for industrial environments, operating from Singapore, Bangalore and San Francisco — orchestrated and governed from Singapore.',
-    body: ['Northstar builds humanoid robotics and advanced operational intelligence specifically designed for industrial environments. We combine robust hardware engineering with proprietary AI models to automate physical tasks safely and efficiently.', 'Operating from San Francisco and Bangalore, with strict governance and orchestration from Singapore, Northstar represents the convergence of deep-tech talent and institutional capital.'],
+    desc: 'Humanoids for industry. Skyforge builds humanoid robotics and operational intelligence for industrial environments, operating from Singapore, Bangalore and San Francisco — orchestrated and governed from Singapore.',
+    body: ['Skyforge builds humanoid robotics and advanced operational intelligence specifically designed for industrial environments. We combine robust hardware engineering with proprietary AI models to automate physical tasks safely and efficiently.', 'Operating from San Francisco and Bangalore, with strict governance and orchestration from Singapore, Skyforge represents the convergence of deep-tech talent and institutional capital.'],
     chips: ['Humanoid robotics', 'Operational intelligence', 'Proprietary AI models', 'Industrial environments'],
-    stack: ['northstar/bg-human.jpg', 'northstar/bg-quad.jpg', 'northstar/bg-air.jpg'] },
+    stack: ['skyforge/bg-human.jpg', 'skyforge/bg-quad.jpg', 'skyforge/bg-air.jpg'] },
   { slug: 'tribe', name: 'Tribe', cat: 'Property and Lifestyle Technology', loc: 'Global Operations', site: 'https://tribeapp.com.au/', img: '/assets/co/tribe/party-1200.webp',
     head: 'The intelligent operating system for rental living.',
     desc: 'The AI-powered operating and lifestyle platform for modern rental communities - connecting leasing, residents, property teams and neighbourhood services through one intelligent experience.',
@@ -81,14 +81,14 @@ const REGIONS = [
 ];
 // the arc: the five cities (real aerials where we have them) then the four regions
 const ARC = [
-  ['Singapore', 'Group HQ', I('aerial-singapore')], ['Sydney', 'Australia', I('aerial-sydney')], ['Bangalore', 'India', I('aerial-bangalore')], ['London', 'UK', null], ['San Francisco', 'USA', '/assets/co/northstar/bg-air.jpg'],
+  ['Singapore', 'Group HQ', I('aerial-singapore')], ['Sydney', 'Australia', I('aerial-sydney')], ['Bangalore', 'India', I('aerial-bangalore')], ['London', 'UK', null], ['San Francisco', 'USA', '/assets/co/skyforge/bg-air.jpg'],
   ['APAC', 'Operating region', null], ['MENA', 'Operating region', null], ['UK/Europe', 'Operating region', null], ['North America', 'Operating region', null]
 ];
 const STATS = [['5', 'Portfolio companies'], ['120+', 'Team worldwide'], ['4', 'Operating regions'], ['39+', 'Patents filed']];
 const BADGES = ['SOC 2 Type II', 'ISO/IEC 27001', 'ISO/IEC 42001 (AI)', 'GDPR', 'Singapore PDPA', 'MAS TRM Aligned', 'ACRA Registered'];
 const VALUES = ['Conviction', 'Discipline', 'Ownership', 'Execution', 'Partnership', 'Long-term thinking'];
 const POST = { slug: 'institutional-ai', t: 'Enterprise AI and Institutional Governance', d: 'How rigorous MAS and ACRA frameworks accelerate our global AI deployment.', year: '2024',
-  body: ['Enterprise AI does not fail on capability. It fails on trust. Boards, regulators, and enterprise counterparties do not ask whether a system is intelligent — they ask whether it is governed. This is where Singapore gives Hunt Global a structural advantage.', 'Operating within the MAS technology risk framework and as an ACRA-registered institution, every platform we build is designed for institutional scrutiny from day one: auditable decision trails, controlled model deployment, and data governance aligned with PDPA and GDPR. Governance is not a constraint on our velocity — it is the reason enterprises deploy our systems at all.', 'As autonomous systems move from pilots to production across construction, talent, and robotics, the companies that win will be those whose intelligence is matched by their accountability. We build both, from Singapore, for the world.'] };
+  body: ['Enterprise AI does not fail on capability. It fails on trust. Boards, regulators, and enterprise counterparties do not ask whether a system is intelligent — they ask whether it is governed. This is where Singapore gives Talentbridge a structural advantage.', 'Operating within the MAS technology risk framework and as an ACRA-registered institution, every platform we build is designed for institutional scrutiny from day one: auditable decision trails, controlled model deployment, and data governance aligned with PDPA and GDPR. Governance is not a constraint on our velocity — it is the reason enterprises deploy our systems at all.', 'As autonomous systems move from pilots to production across construction, talent, and robotics, the companies that win will be those whose intelligence is matched by their accountability. We build both, from Singapore, for the world.'] };
 
 const NAV = [['/about/', 'About'], ['/portfolio/', 'Portfolio'], ['/practice/', 'Practice'], ['/regions/', 'Global Presence'], ['/insights/', 'Insights'], ['/careers/', 'Careers']];
 const GROUPS = [
@@ -98,7 +98,7 @@ const GROUPS = [
 ];
 
 const MARK = `<svg viewBox="0 0 520 490" aria-hidden="true"><g transform="translate(0,490) scale(0.1,-0.1)"><path d="M2175 4409 c-16 -12 -115 -74 -220 -138 l-190 -118 -3 -1032 -2 -1031 -238 -1 c-130 -1 -304 -3 -387 -5 -82 -1 -162 0 -177 3 l-28 5 0 759 c0 418 -2 759 -4 759 -2 0 -62 -37 -133 -82 -71 -46 -165 -105 -211 -133 l-82 -50 0 -1321 0 -1321 217 -134 c119 -74 221 -135 225 -137 4 -2 9 302 10 675 l3 678 403 3 402 2 0 -347 c0 -192 3 -594 7 -895 l6 -548 217 0 217 0 6 422 c10 581 9 4008 0 4007 -5 0 -21 -9 -38 -20z"/><path d="M2612 2081 c1 -5 75 -72 162 -150 l159 -141 261 -2 c144 -1 329 -3 411 -3 83 -1 151 -4 153 -8 1 -4 2 -157 2 -339 l-1 -333 -237 -139 c-493 -290 -1207 -720 -1214 -730 -4 -6 -8 -62 -8 -123 l0 -113 264 0 264 0 358 218 c198 120 445 271 549 336 105 65 237 148 295 183 58 35 108 67 112 71 4 4 8 293 9 642 l2 635 -772 3 c-446 1 -771 -2 -769 -7z"/><path class="mk-acc" d="M2584 4256 c-55 -37 -64 -55 -64 -127 0 -53 21 -85 75 -119 30 -18 44 -21 88 -15 28 4 63 13 77 20 30 16 61 51 53 59 -30 30 243 -39 392 -99 702 -281 1214 -882 1374 -1610 58 -264 67 -638 22 -890 -104 -583 -417 -1089 -897 -1452 -16 -12 -24 -22 -18 -22 18 -1 154 106 261 205 382 354 627 834 699 1364 30 224 14 559 -37 800 -122 567 -497 1106 -1004 1444 -184 122 -411 226 -627 286 -134 37 -167 48 -152 49 14 1 2 64 -16 86 -15 19 -113 55 -148 55 -15 0 -50 -15 -78 -34z"/></g></svg>`;
-const LOGO = `<span class="lg-m">${MARK}</span><span class="lg-w">hunt global</span>`;
+const LOGO = `<span class="lg-m">${MARK}</span><span class="lg-w">talentbridge</span>`;
 
 /* ======================= PARTIALS ======================= */
 const sky = (extra = '') => `<div class="sky ${extra}" aria-hidden="true"><i class="sky__glow"></i><i class="sky__line"></i><i class="grain"></i></div>`;
@@ -108,7 +108,7 @@ const btn = (href, label, { tone = 'ink', ext = false } = {}) => `<a class="btn 
 const lnk = (href, label) => `<a class="lnk" href="${href}">${amp(label)} ${AR}</a>`;
 const kick = t => `<span class="mono k rv">${amp(t)}</span>`;
 const img = (src, alt = '', lazy = true) => `<img src="${src}" alt="${attr(alt)}"${lazy ? ' loading="lazy"' : ''} decoding="async">`;
-const stats = () => `<div class="nums" data-nums aria-label="Hunt Global in numbers">${STATS.map(([n, l], i) => `<div class="num" data-speed="${[0.06, -0.04, 0.09, -0.02][i]}"><b>${n}</b><span>${l}</span></div>`).join('')}</div>`;
+const stats = () => `<div class="nums" data-nums aria-label="Talentbridge in numbers">${STATS.map(([n, l], i) => `<div class="num" data-speed="${[0.06, -0.04, 0.09, -0.02][i]}"><b>${n}</b><span>${l}</span></div>`).join('')}</div>`;
 const plist = (L = PRINCIPLES) => `<ol class="plist">${L.map(([t, p]) => `<li class="rv"><h3>${t}</h3><p>${amp(p)}</p></li>`).join('')}</ol>`;
 const nodes = (list = NODES) => `<ul class="nodes">${list.map(([n, r, d]) => `<li class="rv"><span class="mono">${amp(r)}</span><b>${n}</b><p>${amp(d)}</p></li>`).join('')}</ul>`;
 const regions = () => `<ul class="nodes nodes--4">${REGIONS.map(([t, p]) => `<li class="rv"><b>${amp(t)}</b><p>${p}</p></li>`).join('')}</ul>`;
@@ -123,7 +123,7 @@ const sec = (inner, cls = '') => `<section class="sec${cls ? ' ' + cls : ''}"><d
 
 /* ======================= CHROME (Editorial) ======================= */
 const header = path => `<header class="ui" data-ui>
-  <a class="ui__logo" href="/" aria-label="Hunt Global — home">${LOGO}</a>
+  <a class="ui__logo" href="/" aria-label="Talentbridge — home">${LOGO}</a>
   <nav class="ui__nav" aria-label="Primary">${NAV.map(([h, t]) => `<a href="${h}"${path.startsWith(h) ? ' aria-current="page"' : ''}>${amp(t)}</a>`).join('')}</nav>
   <div class="ui__r">
     <a class="ui__cta" href="/contact/">Contact</a>
@@ -148,14 +148,14 @@ const footer = () => `<footer class="ft">
       <form class="news" id="news"><label for="newsEmail" class="mono">Subscribe to our newsletter</label><div><input id="newsEmail" type="email" placeholder="Email address" required autocomplete="email"><button type="submit">Submit</button></div></form>
     </div>
     <div class="ft__cols">
-      <div><h4 class="mono">Hunt Global</h4><address>Level 8, 2 Venture Drive<br>Singapore 608526</address><a href="mailto:${MAIL}">${MAIL}</a><a href="/contact/">Contact</a></div>
+      <div><h4 class="mono">Talentbridge</h4><address>Level 8, 2 Venture Drive<br>Singapore 608526</address><a href="mailto:${MAIL}">${MAIL}</a><a href="/contact/">Contact</a></div>
       <div><h4 class="mono">About</h4><a href="/about/">About Us</a><a href="/about/vision-values/">Vision &amp; Values</a><a href="/about/approach/">Approach</a><a href="/about/why-singapore/">Why Singapore</a><a href="/about/recognition/">Recognition</a></div>
       <div><h4 class="mono">Portfolio</h4>${COMPANIES.map(c => `<a href="/portfolio/${c.slug}/">${c.name}</a>`).join('')}</div>
       <div><h4 class="mono">Practice</h4>${PRACTICES.map(p => `<a href="/practice/${p.slug}/">${amp(p.t)}</a>`).join('')}</div>
       <div><h4 class="mono">Explore</h4><a href="/regions/">Global Presence</a><a href="/insights/">Insights</a><a href="/careers/">Careers</a></div>
     </div>
-    <p class="ft__word" aria-hidden="true">Hunt Global</p>
-    <div class="ft__base mono"><span>© 2026 Hunt Global PTE Ltd. All rights reserved.</span><span><a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms &amp; Conditions</a></span></div>
+    <p class="ft__word" aria-hidden="true">Talentbridge</p>
+    <div class="ft__base mono"><span>© 2026 Talentbridge PTE Ltd. All rights reserved.</span><span><a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms &amp; Conditions</a></span></div>
   </div>
 </footer>`;
 
@@ -164,10 +164,10 @@ const layout = ({ path, title, desc, body, home = false }) => `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>${home ? 'Hunt Global — Building companies for an autonomous world' : `${amp(title)} — Hunt Global`}</title>
+<title>${home ? 'Talentbridge — Building companies for an autonomous world' : `${amp(title)} — Talentbridge`}</title>
 <meta name="description" content="${attr(desc)}">
 <meta name="theme-color" content="#F2EFE9">
-<meta property="og:title" content="${attr(home ? 'Hunt Global' : title + ' — Hunt Global')}">
+<meta property="og:title" content="${attr(home ? 'Talentbridge' : title + ' — Talentbridge')}">
 <meta property="og:description" content="${attr(desc)}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23111'/%3E%3Crect x='12' y='12' width='16' height='16' fill='%23F2EFE9' transform='rotate(45 20 20)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -196,7 +196,7 @@ ${footer()}
 const phead = ({ crumbs, title, lead, media = '', path }) => `
 <section class="phead${media ? ' phead--m' : ''}">
   <div class="phead__in">
-    <span class="mono phead__k"><a href="/">Hunt Global</a>${crumbs.map(([t, h]) => ` / ${h ? `<a href="${h}">${amp(t)}</a>` : amp(t)}`).join('')}</span>
+    <span class="mono phead__k"><a href="/">Talentbridge</a>${crumbs.map(([t, h]) => ` / ${h ? `<a href="${h}">${amp(t)}</a>` : amp(t)}`).join('')}</span>
     <h1 class="split">${lines(title)}</h1>
     ${lead ? `<p class="phead__p rv">${amp(lead)}</p>` : ''}
   </div>
@@ -214,11 +214,11 @@ const band = (title, buttons) => `
 </section>`;
 
 /* ======================= HOME ======================= */
-const CITYMEDIA = { Singapore: { vid: VID('singapore'), img: I('aerial-singapore') }, Sydney: { vid: VID('sydney'), img: I('aerial-sydney') }, Bangalore: { vid: VID('bangalore'), img: I('aerial-bangalore') }, London: null, 'San Francisco': { img: '/assets/co/northstar/bg-air.jpg' } };
+const CITYMEDIA = { Singapore: { vid: VID('singapore'), img: I('aerial-singapore') }, Sydney: { vid: VID('sydney'), img: I('aerial-sydney') }, Bangalore: { vid: VID('bangalore'), img: I('aerial-bangalore') }, London: null, 'San Francisco': { img: '/assets/co/skyforge/bg-air.jpg' } };
 const PIMG = [I('sg-arch'), I('pr-venture'), I('pr-tech'), I('global-cities')];
 
 const home = layout({ path: '/', home: true, title: 'Home', desc: "Singapore's Global Technology Holding Group. Capital, technology and operating capability under one house — building companies for an autonomous world.", body: `
-<section class="zoom" data-zoom aria-label="Hunt Global">
+<section class="zoom" data-zoom aria-label="Talentbridge">
   <div class="zoom__stage">
     <video class="zoom__film" muted playsinline loop autoplay preload="auto" poster="${I('hero-poster')}"><source src="/assets/vid/hero-sunrise.mp4" type="video/mp4"></video>
     <div class="zoom__shade" aria-hidden="true"></div>
@@ -238,7 +238,7 @@ const home = layout({ path: '/', home: true, title: 'Home', desc: "Singapore's G
     <p class="who__big split">${lines(["Singapore's Global Technology Holding Group.", 'We build the companies that <em>define industries.</em>'])}</p>
     <div class="who__grid">
       <p class="rv">We invest our own capital, operate from within, and hold proprietary IP designed to compound.</p>
-      <div class="rv">${lnk('/about/', 'About Hunt Global')}</div>
+      <div class="rv">${lnk('/about/', 'About Talentbridge')}</div>
     </div>
     <dl class="figs">${STATS.map(([n, l]) => `<div class="rv"><dt class="mono">${l}</dt><dd>${n}</dd></div>`).join('')}</dl>
   </div>
@@ -323,7 +323,7 @@ const home = layout({ path: '/', home: true, title: 'Home', desc: "Singapore's G
     <span class="mono rv">Contact</span>
     <h2 class="split">${lines(['Let’s build', '<em>what comes next.</em>'])}</h2>
     <div class="close__row">
-      <p class="rv">For investment opportunities, strategic partnerships and portfolio enquiries, speak with Hunt Global. Governed from Singapore.</p>
+      <p class="rv">For investment opportunities, strategic partnerships and portfolio enquiries, speak with Talentbridge. Governed from Singapore.</p>
       <div class="btns rv">${btn('/contact/', 'Start a conversation', { tone: 'bone' })}${btn(`mailto:${MAIL}`, 'Email us', { tone: 'ghost' })}</div>
     </div>
   </div>
@@ -332,7 +332,7 @@ const home = layout({ path: '/', home: true, title: 'Home', desc: "Singapore's G
 /* ======================= SUB PAGES ======================= */
 const pages = { '/': home };
 const page = (path, title, desc, body) => { pages[path] = layout({ path, title, desc, body: body.join('\n') }); };
-const ST = l => stack(l.map(x => x.startsWith('/') ? x : '/assets/co/' + x), 'Hunt Global — real imagery');
+const ST = l => stack(l.map(x => x.startsWith('/') ? x : '/assets/co/' + x), 'Talentbridge — real imagery');
 
 page('/about/', 'About', "Singapore's Global Technology Holding Group. We build the companies that define industries.", [
   phead({ path: '/about/', crumbs: [['About']], title: ['We build the companies', '<em>that define industries.</em>'], lead: 'A Singapore institution. Built for the world.', media: ST([I('aerial-singapore'), I('global-cities'), I('aerial-sydney')]) }),
@@ -344,14 +344,14 @@ page('/about/', 'About', "Singapore's Global Technology Holding Group. We build 
     <p class="lead rv">Institutional IP framework. World-class governance. The gateway connecting enterprise partners across Sydney, Bangalore, London and San Francisco.</p><div class="rv">${lnk('/about/why-singapore/', 'Read more')}</div></div>
     <figure class="ph rv">${img(I('sg-arch'), 'Singapore architecture')}</figure></div>`, 'sec--ink'),
   sec(`${kick('Group HQ · Singapore')}${regions()}`),
-  sec(`${kick('Explore')}<h2 class="split">${lines(['More about', '<em>Hunt Global.</em>'])}</h2>${llist([['/about/vision-values/', 'Vision & Values', 'Operating principles that guide our venture building.'], ['/about/approach/', 'Our Approach', 'Permanent capital, operational depth, IP at the core.'], ['/about/why-singapore/', 'Why Singapore', 'Singapore as the strategic foundation for everything we build.'], ['/about/recognition/', 'Recognition', 'Institutional validation across our operating regions.']])}`, 'sec--white'),
+  sec(`${kick('Explore')}<h2 class="split">${lines(['More about', '<em>Talentbridge.</em>'])}</h2>${llist([['/about/vision-values/', 'Vision & Values', 'Operating principles that guide our venture building.'], ['/about/approach/', 'Our Approach', 'Permanent capital, operational depth, IP at the core.'], ['/about/why-singapore/', 'Why Singapore', 'Singapore as the strategic foundation for everything we build.'], ['/about/recognition/', 'Recognition', 'Institutional validation across our operating regions.']])}`, 'sec--white'),
   sec(`<div class="two"><div>${kick('Governance')}<h2 class="split">${lines(['Enterprise-grade', 'Security &amp; <em>Governance</em>'])}</h2></div><div><p class="lead rv">Rigorous security and institutional governance are the foundations for our global enterprise AI deployment.</p>${badges()}</div></div>`),
-  band(['Let’s build', '<em>together.</em>'], btn('/contact/', 'Contact Hunt Global', { tone: 'acc' }))
+  band(['Let’s build', '<em>together.</em>'], btn('/contact/', 'Contact Talentbridge', { tone: 'acc' }))
 ]);
 
 page('/about/vision-values/', 'Vision & Values', 'Operating principles that guide our venture building.', [
   phead({ path: '/about/vision-values/', crumbs: [['About', '/about/'], ['Vision & Values']], title: ['Vision &amp;', '<em>Values</em>'], lead: 'Operating principles that guide our venture building.' }),
-  sec(`<p class="lead lead--xl rv">Hunt Global is built on a foundation of Conviction, Discipline, Ownership, Execution, Partnership, and Long-term thinking. We do not dabble. We dominate.</p>
+  sec(`<p class="lead lead--xl rv">Talentbridge is built on a foundation of Conviction, Discipline, Ownership, Execution, Partnership, and Long-term thinking. We do not dabble. We dominate.</p>
   <ul class="values">${VALUES.map(v => `<li class="rv">${v}</li>`).join('')}</ul>
   <div class="prose rv"><p>Our conviction is backed by our own capital, ensuring complete alignment with the ventures we build. We execute with precision, leveraging our 120+ team of operators who work from within, driving growth rather than advising from the sidelines.</p></div>
   ${next('/about/approach/', 'Our Approach')}`)
@@ -367,7 +367,7 @@ page('/about/why-singapore/', 'Why Singapore', 'Singapore as the strategic found
   <video muted playsinline loop autoplay preload="auto" poster="${I('aerial-singapore')}"><source src="${VID('singapore')}" type="video/mp4"></video>
   <div class="film__shade" aria-hidden="true"></div>
   <div class="film__in">
-    <span class="mono phead__k"><a href="/">Hunt Global</a> / <a href="/about/">About</a> / Why Singapore</span>
+    <span class="mono phead__k"><a href="/">Talentbridge</a> / <a href="/about/">About</a> / Why Singapore</span>
     <h1 class="film__q split">${lines(['“Singapore is not where we happen to be.', '<em>It is the strategic foundation everything we build is designed around.”</em>'])}</h1>
     <p class="rv">Institutional IP framework. World-class governance. The gateway connecting enterprise partners across Sydney, Bangalore, London and San Francisco.</p>
   </div>
@@ -398,7 +398,7 @@ page('/portfolio/', 'Portfolio', 'Companies built for long-term relevance — te
 COMPANIES.forEach((c, i) => {
   const nx = COMPANIES[(i + 1) % COMPANIES.length];
   page(`/portfolio/${c.slug}/`, c.full || c.name, c.desc, [
-    phead({ path: `/portfolio/${c.slug}/`, crumbs: [['Portfolio', '/portfolio/'], [nm(c)]], title: (c.full ? ['Northstar', '<em>Humanoids and Robotics</em>'] : [amp(c.name)]), lead: c.desc, media: ST(c.stack.map(x => x.startsWith('../') ? '/assets/' + x.slice(3) : x)) }),
+    phead({ path: `/portfolio/${c.slug}/`, crumbs: [['Portfolio', '/portfolio/'], [nm(c)]], title: (c.full ? ['Skyforge', '<em>Humanoids and Robotics</em>'] : [amp(c.name)]), lead: c.desc, media: ST(c.stack.map(x => x.startsWith('../') ? '/assets/' + x.slice(3) : x)) }),
     sec(`<div class="two"><div>${kick(c.cat)}<h2 class="split">${lines([amp(c.head)])}</h2>
       <dl class="meta rv"><div><dt class="mono">Location</dt><dd>${amp(c.locDetail || c.loc)}</dd></div><div><dt class="mono">Governance</dt><dd>Singapore HQ</dd></div></dl>
       ${c.site ? `<div class="rv">${btn(c.site, 'Visit ' + c.name, { ext: true })}</div>` : ''}</div>
@@ -422,14 +422,14 @@ PRACTICES.forEach((p, i) => {
 });
 
 page('/regions/', 'Global Presence', 'Governed from Singapore. Delivering autonomous intelligence to the world.', [
-  phead({ path: '/regions/', crumbs: [['Global Presence']], title: ['Global', '<em>Presence</em>'], lead: 'Governed from Singapore. Delivering autonomous intelligence to the world.', media: ST([I('aerial-sydney'), I('aerial-bangalore'), '/assets/co/northstar/bg-air.jpg']) }),
+  phead({ path: '/regions/', crumbs: [['Global Presence']], title: ['Global', '<em>Presence</em>'], lead: 'Governed from Singapore. Delivering autonomous intelligence to the world.', media: ST([I('aerial-sydney'), I('aerial-bangalore'), '/assets/co/skyforge/bg-air.jpg']) }),
   sec(`<div class="two"><div>${kick('Enterprise partnership')}<h2 class="split">${lines(['Regional growth through', '<em>autonomous technology.</em>'])}</h2></div><div class="prose rv">${paras(['Our global footprint is defined not by capital deployment, but by enterprise partnership. We partner with large institutional clients across our key regions to build, integrate, and scale autonomous AI solutions.', 'By deploying our proprietary operating systems into these markets, we help accelerate regional growth, enabling our partners to operate with unprecedented intelligence and efficiency. Every deployment is orchestrator-led and governed from our Singapore headquarters, ensuring institutional-grade security and capability globally.'])}</div></div>`),
   sec(`${kick('Strategic Nodes')}<p class="lead rv">Our presence across APAC, MENA, UK/Europe, and North America enables deep integration with regional enterprises.</p>${nodes(NODES.filter(n => n[0] !== 'London'))}`, 'sec--white'),
   sec(`${kick('Operating regions')}${regions()}${next('/insights/', 'Insights')}`, 'sec--ink')
 ]);
 
-page('/insights/', 'Insights', 'Research, updates, and market perspectives from the Hunt Global portfolio.', [
-  phead({ path: '/insights/', crumbs: [['Insights']], title: ['Insights'], lead: 'Research, updates, and market perspectives from the Hunt Global portfolio.' }),
+page('/insights/', 'Insights', 'Research, updates, and market perspectives from the Talentbridge portfolio.', [
+  phead({ path: '/insights/', crumbs: [['Insights']], title: ['Insights'], lead: 'Research, updates, and market perspectives from the Talentbridge portfolio.' }),
   sec(`<div class="filter rv" id="insFilters"><button class="on" data-ins="all">All Insights</button><button data-ins="articles">Articles</button><button data-ins="news">News</button></div>
   <div id="insList"><a class="icard rv" data-type="articles" href="/insights/${POST.slug}/" data-cur><figure>${img(I('sg-arch'))}</figure><div><span class="mono">Articles · ${POST.year}</span><h3>${POST.t}</h3><p>${POST.d}</p><span class="lnk">Read article ${AR}</span></div></a><p class="empty" hidden>No news published yet.</p></div>
   ${next('/contact/', 'Contact')}`)
@@ -440,8 +440,8 @@ page(`/insights/${POST.slug}/`, POST.t, POST.d, [
 ]);
 
 page('/careers/', 'Careers', 'Build the companies that define industries. Join our team of 120+ operators worldwide.', [
-  phead({ path: '/careers/', crumbs: [['Careers']], title: ['Careers'], lead: 'Build the companies that define industries.', media: ST([I('aerial-bangalore'), '/assets/co/northstar/bg-human.jpg', I('aerial-sydney')]) }),
-  sec(`<div class="prose prose--lg rv">${paras(['Join our team of 120+ operators worldwide. We seek individuals with extreme conviction, operational depth, and a desire to build from within.', 'Whether in engineering at our Bangalore innovation center, enterprise partnerships in Sydney or London, robotics in San Francisco, or group strategy in Singapore, a career at Hunt Global means complete alignment with the ventures you scale.'])}</div>
+  phead({ path: '/careers/', crumbs: [['Careers']], title: ['Careers'], lead: 'Build the companies that define industries.', media: ST([I('aerial-bangalore'), '/assets/co/skyforge/bg-human.jpg', I('aerial-sydney')]) }),
+  sec(`<div class="prose prose--lg rv">${paras(['Join our team of 120+ operators worldwide. We seek individuals with extreme conviction, operational depth, and a desire to build from within.', 'Whether in engineering at our Bangalore innovation center, enterprise partnerships in Sydney or London, robotics in San Francisco, or group strategy in Singapore, a career at Talentbridge means complete alignment with the ventures you scale.'])}</div>
   <div class="rv" style="margin-top:34px">${btn(`mailto:${MAIL}?subject=Careers%20at%20Hunt%20Global`, 'Contact our talent team')}</div>`),
   sec(`${nodes()}${next('/contact/', 'Contact')}`, 'sec--white')
 ]);
@@ -474,11 +474,11 @@ page('/contact/', 'Contact', 'For investment opportunities, strategic partnershi
 
 page('/privacy/', 'Privacy Policy', 'Institutional data governance — Singapore PDPA and GDPR.', [
   phead({ path: '/privacy/', crumbs: [['Privacy Policy']], title: ['Privacy', '<em>Policy</em>'], lead: 'Institutional Data Governance.' }),
-  sec(`<div class="prose prose--lg rv">${paras(['As an ACRA-registered Singapore institution operating globally, Hunt Global PTE Ltd adheres to the strictest international data protection standards, including the Singapore PDPA and GDPR.', 'Our commitment to enterprise-grade security means your data is managed with the same rigor we apply to our proprietary IP and capital operations.'])}</div>${next('/terms/', 'Terms & Conditions')}`)
+  sec(`<div class="prose prose--lg rv">${paras(['As an ACRA-registered Singapore institution operating globally, Talentbridge PTE Ltd adheres to the strictest international data protection standards, including the Singapore PDPA and GDPR.', 'Our commitment to enterprise-grade security means your data is managed with the same rigor we apply to our proprietary IP and capital operations.'])}</div>${next('/terms/', 'Terms & Conditions')}`)
 ]);
-page('/terms/', 'Terms & Conditions', 'Terms of use for the Hunt Global platform and corporate resources.', [
+page('/terms/', 'Terms & Conditions', 'Terms of use for the Talentbridge platform and corporate resources.', [
   phead({ path: '/terms/', crumbs: [['Terms & Conditions']], title: ['Terms &amp;', '<em>Conditions</em>'], lead: 'Terms of Use.' }),
-  sec(`<div class="prose prose--lg rv">${paras(['These terms govern your use of the Hunt Global platform and corporate resources. Hunt Global PTE Ltd is a Singapore-based investment holding company operating within the robust MAS framework.', 'All proprietary technology, including patents filed across our portfolio (Biltflow, Replaice, HuntJobs, Northstar), are protected intellectual property.'])}</div>${next('/privacy/', 'Privacy Policy')}`)
+  sec(`<div class="prose prose--lg rv">${paras(['These terms govern your use of the Talentbridge platform and corporate resources. Talentbridge PTE Ltd is a Singapore-based investment holding company operating within the robust MAS framework.', 'All proprietary technology, including patents filed across our portfolio (Biltflow, Replaice, HuntJobs, Skyforge), are protected intellectual property.'])}</div>${next('/privacy/', 'Privacy Policy')}`)
 ]);
 
 pages['/404/'] = layout({ path: '/404/', title: 'Not found', desc: 'Page not found.', body: phead({ path: '/404/', crumbs: [['Not found']], title: ['Page', '<em>not found.</em>'], lead: 'The page you are looking for has moved. Start from the home page or explore the portfolio.' }) + sec(`<div class="btns rv">${btn('/', 'Back home')}${btn('/portfolio/', 'Portfolio', { tone: 'line' })}</div>`) });

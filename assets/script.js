@@ -1,4 +1,4 @@
-/* Hunt Global — "Editorial": zoom-through-type hero, sideways gallery, expanding panels, practice index,
+/* Talentbridge — "Editorial": zoom-through-type hero, sideways gallery, expanding panels, practice index,
    city films, page curtain, cursor. No WebGL, no animation libraries (Lenis for smooth wheel only).
    Performance: the type cut-out is drawn ONCE into a canvas and only scaled (GPU); all section geometry is
    measured on load/resize and every scroll frame works from scrollY alone (no layout reads per frame). */
@@ -35,7 +35,7 @@
   let vw = innerWidth, vh = innerHeight;
   const top = el => el.getBoundingClientRect().top + scrollY;
 
-  /* ---------- hero: the film seen through HUNT GLOBAL ---------- */
+  /* ---------- hero: the film seen through TALENTBRIDGE ---------- */
   const zoom = $('[data-zoom]'), cv = zoom && $('[data-mask]', zoom), stage = zoom && $('.zoom__stage', zoom);
   const Z = { s: 40, ok: false, t: 0, h: 1 };
   function drawType() {
@@ -198,9 +198,9 @@
     if (bad.length) { $('#formNote').textContent = 'Please complete the required fields.'; return bad[0].focus(); }
     const d = Object.fromEntries(new FormData(f));
     const txt = `Name: ${d.name}\nEmail: ${d.email}\nCompany: ${d.company || '-'}\nPosition: ${d.position || '-'}\nRegion: ${d.region}\nEnquiry type: ${d.topic}\n\n${d.message}`;
-    location.href = `mailto:hello@huntglobal.co?subject=${encodeURIComponent(d.topic + ' — ' + d.name)}&body=${encodeURIComponent(txt)}`;
+    location.href = `mailto:hello@talentbridge.co?subject=${encodeURIComponent(d.topic + ' — ' + d.name)}&body=${encodeURIComponent(txt)}`;
     $('#formNote').textContent = 'Your email app is opening with the enquiry filled in.';
   });
   const news = $('#news');
-  news && news.addEventListener('submit', e => { e.preventDefault(); const v = $('#newsEmail').value.trim(); if (v) location.href = `mailto:hello@huntglobal.co?subject=${encodeURIComponent('Newsletter subscription')}&body=${encodeURIComponent('Please subscribe: ' + v)}`; });
+  news && news.addEventListener('submit', e => { e.preventDefault(); const v = $('#newsEmail').value.trim(); if (v) location.href = `mailto:hello@talentbridge.co?subject=${encodeURIComponent('Newsletter subscription')}&body=${encodeURIComponent('Please subscribe: ' + v)}`; });
 })();
